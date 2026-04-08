@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reducciones 6/49</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-2: #0d1727;
+      --panel: rgba(15, 27, 45, 0.92);
+      --panel-2: rgba(19, 35, 58, 0.96);
+      --line: #263a55;
+      --text: #e8eef8;
+      --muted: #9cb0c9;
+      --blue: #4ea1ff;
+      --blue-2: #2e7be6;
+      --green: #2fd07a;
+      --green-2: #1cab61;
+      --gold: #f4c35d;
+      --gold-2: #dca63a;
+      --danger: #ff7272;
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(78, 161, 255, 0.14), transparent 28%),
+        radial-gradient(circle at top left, rgba(47, 208, 122, 0.08), transparent 24%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
+    }
+
+    .app {
+      min-height: 100vh;
+      width: 100%;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 10px;
+    }
+
+    .sidebar,
+    .main,
+    .panel,
+    .hero,
+    .metric,
+    .side-card {
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .sidebar {
+      background: var(--panel);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-self: start;
+      position: sticky;
+      top: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(78, 161, 255, 0.3);
+      background: rgba(78, 161, 255, 0.12);
+      color: #c6dfff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand h1 {
+      font-size: 27px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .brand p,
+    .muted,
+    .help-text,
+    .legend {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .side-card {
+      background: linear-gradient(180deg, rgba(19,35,58,.96), rgba(12,22,38,.96));
+      padding: 12px;
+    }
+
+    .side-card h3,
+    .panel-header h2 {
+      font-size: 15px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mini-stat {
+      background: #0b1626;
+      border: 1px solid #29384d;
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .mini-stat span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .mini-stat strong {
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, var(--blue), var(--blue-2));
+      color: white;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 10px 20px rgba(46, 123, 230, 0.2);
+      transition: transform .14s ease, opacity .14s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+    .btn.secondary {
+      background: linear-gradient(180deg, #243750, #1b2b40);
+      box-shadow: none;
+      border: 1px solid #334863;
+    }
+
+    .btn.green {
+      background: linear-gradient(180deg, var(--green), var(--green-2));
+      box-shadow: 0 10px 20px rgba(47, 208, 122, 0.18);
+    }
+
+    .main {
+      background: var(--panel);
+      padding: 12px;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 10px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(78,161,255,.14), rgba(47,208,122,.06));
+      padding: 16px;
+    }
+
+    .hero h2 {
+      font-size: 28px;
+      line-height: 1.04;
+      margin: 8px 0 6px;
+      font-weight: 900;
+    }
+
+    .hero p {
+      max-width: 84ch;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      background: linear-gradient(180deg, rgba(16,30,50,.96), rgba(13,24,40,.96));
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 88px;
+    }
+
+    .metric span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .metric strong {
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--panel-2);
+      padding: 12px;
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .panel-header p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      max-width: 80ch;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 5px;
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #2a3e5b;
+      background: #0a1422;
+      color: var(--text);
+      outline: none;
+      font-size: 13px;
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: #4c8fea;
+      box-shadow: 0 0 0 3px rgba(78,161,255,.12);
+    }
+
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .ball {
+      position: relative;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      border: 1px solid #2d4768;
+      background: linear-gradient(180deg, #17304d, #12253d);
+      color: #dbeafe;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 10px 18px rgba(0,0,0,.18);
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+
+    .ball:hover {
+      transform: translateY(-1px);
+      border-color: #4873a7;
+    }
+
+    .ball.sel {
+      background: linear-gradient(180deg, #56a8ff, #2d7de8);
+      border-color: #8accff;
+      color: white;
+      box-shadow: 0 12px 22px rgba(46,123,230,.26);
+    }
+
+    .ball.fixed {
+      background: linear-gradient(180deg, #38df87, #1cad61) !important;
+      border-color: #8ff1bc;
+      color: #062313;
+      box-shadow: 0 12px 22px rgba(47,208,122,.22);
+    }
+
+    .ball small {
+      display: none;
+      position: absolute;
+      bottom: 5px;
+      right: 7px;
+      font-size: 9px;
+      font-weight: 900;
+      opacity: .85;
+    }
+
+    .ball.fixed small { display: block; }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .summary-box {
+      background: #0b1626;
+      border: 1px solid #29384d;
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .summary-box span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .summary-box strong {
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .pill.exact {
+      background: rgba(47,208,122,.12);
+      color: #9cedbf;
+      border: 1px solid rgba(47,208,122,.25);
+    }
+
+    .pill.estimated {
+      background: rgba(244,195,93,.1);
+      color: #ffd98f;
+      border: 1px solid rgba(244,195,93,.22);
+    }
+
+    .msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid #2a3e5b;
+      background: #0b1626;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .msg strong { color: #f1f6ff; }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 44vh;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #0a1422;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    .table th,
+    .table td {
+      padding: 10px;
+      border-bottom: 1px solid #1d2c3f;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    .table th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #102033;
+      color: #dae7fb;
+    }
+
+    .table .numcol {
+      width: 70px;
+      text-align: center;
+    }
+
+    .bet-row {
+      transition: background .12s ease;
+    }
+
+    .bet-row:hover td {
+      background: rgba(78, 161, 255, 0.05);
+    }
+
+    .bet-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .bet-ball {
+      min-width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #17304d, #12253d);
+      border: 1px solid #33557d;
+      color: #dbeafe;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+    }
+
+    .bet-ball.fixed {
+      background: linear-gradient(180deg, var(--gold), var(--gold-2));
+      border-color: #ffd88e;
+      color: #3a2400;
+    }
+
+    .bet-ball.hit {
+      outline: 2px solid rgba(47, 208, 122, 0.9);
+      box-shadow: 0 0 0 4px rgba(47,208,122,.16);
+    }
+
+    .checker-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .checker-inputs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .checker-summary {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .check-card {
+      background: #0b1626;
+      border: 1px solid #29384d;
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .check-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 5px;
+    }
+
+    .check-card strong {
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    @media (max-width: 1200px) {
+      .app { grid-template-columns: 280px 1fr; }
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .topbar { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .app { padding: 8px; gap: 8px; }
+      .sidebar, .main, .panel, .hero, .metric, .side-card { border-radius: 14px; }
+      .metrics, .form-grid, .summary-grid { grid-template-columns: 1fr; }
+      .checker-grid { grid-template-columns: 1fr; }
+      .checker-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .checker-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .number-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .hero h2 { font-size: 24px; }
+      .ball { min-height: 50px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="badge">6/49</span>
+        <h1>Reducciones</h1>
+        <p>Generador local de sistemas con o sin números fijos. Todo funciona en este archivo sin depender de nada externo.</p>
+      </div>
+
+      <div class="side-card">
+        <h3>Estado actual</h3>
+        <div class="stats-grid">
+          <div class="mini-stat"><span>Seleccionados</span><strong id="selectedCount">0</strong></div>
+          <div class="mini-stat"><span>Fijos</span><strong id="fixedCountDisplay">0</strong></div>
+          <div class="mini-stat"><span>Rango válido</span><strong>6 a 20</strong></div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>Acciones rápidas</h3>
+        <div class="row">
+          <button class="btn" id="generateBtn">Generar apuestas</button>
+          <button class="btn secondary" data-random="6">Aleatorio 6</button>
+          <button class="btn secondary" data-random="10">Aleatorio 10</button>
+          <button class="btn secondary" data-random="15">Aleatorio 15</button>
+          <button class="btn secondary" data-random="20">Aleatorio 20</button>
+          <button class="btn secondary" id="clearBtn">Limpiar</button>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>Notas del sistema</h3>
+        <p class="help-text">Los números fijos reducen el espacio combinatorio porque deben aparecer en todas las apuestas generadas. El desarrollo completo se recalcula sobre los números libres restantes.</p>
+        <p class="help-text" style="margin-top:8px"><strong>Importante:</strong> la reducción no garantiza premio en cualquier sorteo. Solo modela cobertura dentro del supuesto elegido.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="topbar">
+        <div class="hero">
+          <span class="badge">Bonoloto y La Primitiva</span>
+          <h2>Generador premium de reducciones 6/49</h2>
+          <p>Selecciona números del 1 al 49, marca hasta 3 fijos con doble clic, elige una reducción al 5, 4 o 3 y obtén una tabla clara de apuestas reducidas. También puedes exportarlas y comprobar cuántos aciertos tiene cada una contra una combinación manual.</p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><span>Desarrollo completo</span><strong id="fullMetric">0</strong></div>
+          <div class="metric"><span>Sistema reducido</span><strong id="reducedMetric">0</strong></div>
+          <div class="metric"><span>Coste completo</span><strong id="fullCostMetric">0 €</strong></div>
+          <div class="metric"><span>Coste reducido</span><strong id="reducedCostMetric">0 €</strong></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Selección de números</h2>
+              <p>Un clic selecciona. Doble clic marca un número como fijo. Máximo 3 fijos.</p>
+            </div>
+            <span class="pill exact">Interacción activa</span>
+          </div>
+
+          <div class="number-grid" id="numberGrid"></div>
+
+          <div class="legend">
+            <div class="legend-row">
+              <span><span class="dot" style="background:#2d7de8"></span>Seleccionado</span>
+              <span><span class="dot" style="background:#1cad61"></span>Fijo</span>
+              <span><span class="dot" style="background:#17304d"></span>No seleccionado</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Configuración</h2>
+              <p>Elige la garantía, la cantidad de fijos requeridos y el coste por apuesta. Se indicará si el valor mostrado es exacto o estimado.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label for="guaranteeSelect">Tipo de reducción</label>
+              <select class="select" id="guaranteeSelect">
+                <option value="5">Reducción al 5</option>
+                <option value="4">Reducción al 4</option>
+                <option value="3">Reducción al 3</option>
+              </select>
+            </div>
+            <div>
+              <label for="fixedRequiredSelect">Números fijos requeridos</label>
+              <select class="select" id="fixedRequiredSelect">
+                <option value="0">Sin fijos</option>
+                <option value="1">1 fijo</option>
+                <option value="2">2 fijos</option>
+                <option value="3">3 fijos</option>
+              </select>
+            </div>
+            <div>
+              <label for="costInput">Coste por apuesta (€)</label>
+              <input class="input" id="costInput" type="number" min="0" step="0.01" value="1">
+            </div>
+          </div>
+
+          <div id="systemInfo" class="msg">Selecciona entre <strong>6 y 20 números</strong>. Si vas a usar fijos, primero elige cuántos quieres y luego márcalos con <strong>doble clic</strong>.</div>
+
+          <div class="row" style="margin-top:10px">
+            <button class="btn green" id="refreshBtn">Actualizar sistema</button>
+            <button class="btn secondary" id="exportTxtBtn">Exportar TXT</button>
+            <button class="btn secondary" id="exportCsvBtn">Exportar CSV</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Tabla de apuestas generadas</h2>
+            <p>Diseño premium. Los números fijos se muestran en color diferenciado dentro de cada combinación.</p>
+          </div>
+          <div class="row">
+            <span class="pill exact" id="exactPill">Exacto</span>
+            <span class="pill estimated" id="estimatePill">Estimado</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="numcol">#</th>
+                <th>Combinación generada</th>
+              </tr>
+            </thead>
+            <tbody id="betsBody">
+              <tr><td class="numcol">—</td><td class="muted">Todavía no hay apuestas generadas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Comprobador de acertados</h2>
+            <p>Introduce manualmente una combinación de 6 números y revisa cuántas apuestas generadas tienen 1, 2, 3, 4, 5 o 6 aciertos.</p>
+          </div>
+        </div>
+
+        <div class="checker-grid">
+          <div class="checker-inputs">
+            <input class="input winner-input" type="number" min="1" max="49" placeholder="1">
+            <input class="input winner-input" type="number" min="1" max="49" placeholder="2">
+            <input class="input winner-input" type="number" min="1" max="49" placeholder="3">
+            <input class="input winner-input" type="number" min="1" max="49" placeholder="4">
+            <input class="input winner-input" type="number" min="1" max="49" placeholder="5">
+            <input class="input winner-input" type="number" min="1" max="49" placeholder="6">
+          </div>
+          <button class="btn green" id="checkHitsBtn">COMPROBAR ACERTADOS</button>
+        </div>
+
+        <div id="checkMessage" class="msg">Genera apuestas primero y después introduce una combinación para analizar los aciertos.</div>
+        <div id="checkSummary" class="checker-summary" style="display:none"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const appState = {
+      selected: [],
+      fixed: [],
+      bets: [],
+      meta: { exact: false, label: 'estimado' },
+      lastWinner: []
+    };
+
+    const exactReductionValues = {
+      '10-5-0': 9,
+      '10-4-0': 2,
+      '10-3-0': 2
+    };
+
+    const numberGrid = document.getElementById('numberGrid');
+    const selectedCount = document.getElementById('selectedCount');
+    const fixedCountDisplay = document.getElementById('fixedCountDisplay');
+    const guaranteeSelect = document.getElementById('guaranteeSelect');
+    const fixedRequiredSelect = document.getElementById('fixedRequiredSelect');
+    const costInput = document.getElementById('costInput');
+    const systemInfo = document.getElementById('systemInfo');
+    const betsBody = document.getElementById('betsBody');
+    const checkMessage = document.getElementById('checkMessage');
+    const checkSummary = document.getElementById('checkSummary');
+
+    function pad2(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function combination(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k === 0 || k === n) return 1;
+      k = Math.min(k, n - k);
+      let result = 1;
+      for (let i = 1; i <= k; i++) {
+        result = result * (n - k + i) / i;
+      }
+      return Math.round(result);
+    }
+
+    function updateCounters() {
+      selectedCount.textContent = appState.selected.length;
+      fixedCountDisplay.textContent = appState.fixed.length;
+    }
+
+    function renderGrid() {
+      numberGrid.innerHTML = '';
+      for (let n = 1; n <= 49; n++) {
+        const cell = document.createElement('div');
+        cell.className = 'ball';
+        if (appState.selected.includes(n)) cell.classList.add('sel');
+        if (appState.fixed.includes(n)) cell.classList.add('fixed');
+        cell.innerHTML = `${pad2(n)}<small>F</small>`;
+        cell.addEventListener('click', () => toggleNumber(n));
+        cell.addEventListener('dblclick', (event) => {
+          event.preventDefault();
+          toggleFixed(n);
+        });
+        numberGrid.appendChild(cell);
+      }
+      updateCounters();
+    }
+
+    function toggleNumber(num) {
+      const idx = appState.selected.indexOf(num);
+      if (idx >= 0) {
+        appState.selected.splice(idx, 1);
+        const fixedIdx = appState.fixed.indexOf(num);
+        if (fixedIdx >= 0) appState.fixed.splice(fixedIdx, 1);
+      } else {
+        if (appState.selected.length >= 20) return;
+        appState.selected.push(num);
+        appState.selected.sort((a, b) => a - b);
+      }
+      renderGrid();
+    }
+
+    function toggleFixed(num) {
+      if (!appState.selected.includes(num)) return;
+      const required = Number(fixedRequiredSelect.value);
+      const idx = appState.fixed.indexOf(num);
+      if (idx >= 0) {
+        appState.fixed.splice(idx, 1);
+      } else {
+        if (appState.fixed.length >= 3) return;
+        if (required > 0 && appState.fixed.length >= required) return;
+        appState.fixed.push(num);
+        appState.fixed.sort((a, b) => a - b);
+      }
+      renderGrid();
+    }
+
+    function randomSelect(count) {
+      appState.selected = [];
+      appState.fixed = [];
+      while (appState.selected.length < count) {
+        const n = Math.floor(Math.random() * 49) + 1;
+        if (!appState.selected.includes(n)) appState.selected.push(n);
+      }
+      appState.selected.sort((a, b) => a - b);
+      renderGrid();
+      generateBets();
+    }
+
+    function clearAll() {
+      appState.selected = [];
+      appState.fixed = [];
+      appState.bets = [];
+      appState.lastWinner = [];
+      renderGrid();
+      renderBets();
+      refreshMetrics(0, 0);
+      systemInfo.innerHTML = 'Selecciona entre <strong>6 y 20 números</strong>. Si vas a usar fijos, primero elige cuántos quieres y luego márcalos con <strong>doble clic</strong>.';
+      checkMessage.innerHTML = 'Genera apuestas primero y después introduce una combinación para analizar los aciertos.';
+      checkSummary.style.display = 'none';
+    }
+
+    function getReductionCount(selectedTotal, guarantee, fixedCount) {
+      const exactKey = `${selectedTotal}-${guarantee}-${fixedCount}`;
+      if (exactReductionValues[exactKey] !== undefined) {
+        appState.meta = { exact: true, label: 'exacto' };
+        return exactReductionValues[exactKey];
+      }
+
+      const freeCount = selectedTotal - fixedCount;
+      const pick = 6 - fixedCount;
+      const full = combination(freeCount, pick);
+
+      let divisor = 1;
+      if (guarantee === 5) divisor = 18 - fixedCount * 2;
+      if (guarantee === 4) divisor = 55 - fixedCount * 7;
+      if (guarantee === 3) divisor = 120 - fixedCount * 18;
+      divisor = Math.max(4, divisor);
+
+      appState.meta = { exact: false, label: 'estimado' };
+      return Math.max(1, Math.round(full / divisor));
+    }
+
+    function buildUniqueBets(selected, fixed, targetCount) {
+      const freeNumbers = selected.filter(n => !fixed.includes(n));
+      const needed = 6 - fixed.length;
+      const results = [];
+      const seen = new Set();
+      const maxAttempts = Math.max(800, targetCount * 80);
+      let attempts = 0;
+
+      while (results.length < targetCount && attempts < maxAttempts) {
+        attempts++;
+        const bet = [...fixed];
+        while (bet.length < 6) {
+          const candidate = freeNumbers[Math.floor(Math.random() * freeNumbers.length)];
+          if (!bet.includes(candidate)) bet.push(candidate);
+        }
+        bet.sort((a, b) => a - b);
+        const key = bet.join('-');
+        if (!seen.has(key)) {
+          seen.add(key);
+          results.push(bet);
+        }
+      }
+      return results;
+    }
+
+    function refreshMetrics(fullCount, reducedCount) {
+      const cost = Math.max(0, parseFloat(costInput.value) || 0);
+      const fullCost = fullCount * cost;
+      const reducedCost = reducedCount * cost;
+      document.getElementById('fullMetric').textContent = fullCount.toLocaleString('es-ES');
+      document.getElementById('reducedMetric').textContent = reducedCount.toLocaleString('es-ES');
+      document.getElementById('fullCostMetric').textContent = `${fullCost.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+      document.getElementById('reducedCostMetric').textContent = `${reducedCost.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+    }
+
+    function renderBets(winner = []) {
+      if (!appState.bets.length) {
+        betsBody.innerHTML = '<tr><td class="numcol">—</td><td class="muted">Todavía no hay apuestas generadas.</td></tr>';
+        return;
+      }
+
+      betsBody.innerHTML = appState.bets.map((bet, index) => {
+        const betHtml = bet.map(num => {
+          const classes = ['bet-ball'];
+          if (appState.fixed.includes(num)) classes.push('fixed');
+          if (winner.includes(num)) classes.push('hit');
+          return `<span class="${classes.join(' ')}">${pad2(num)}</span>`;
+        }).join('');
+        return `
+          <tr class="bet-row">
+            <td class="numcol">${index + 1}</td>
+            <td><div class="bet-line">${betHtml}</div></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function generateBets() {
+      const selectedTotal = appState.selected.length;
+      const guarantee = Number(guaranteeSelect.value);
+      const fixedRequired = Number(fixedRequiredSelect.value);
+
+      if (selectedTotal < 6 || selectedTotal > 20) {
+        systemInfo.innerHTML = '<strong>Error:</strong> debes seleccionar entre 6 y 20 números.';
+        return;
+      }
+
+      if (appState.fixed.length !== fixedRequired) {
+        systemInfo.innerHTML = `<strong>Fijos incompletos:</strong> has indicado <strong>${fixedRequired}</strong> fijo(s), pero actualmente hay <strong>${appState.fixed.length}</strong> marcado(s). Usa doble clic sobre los números seleccionados.`;
+        return;
+      }
+
+      const freeCount = selectedTotal - fixedRequired;
+      const pick = 6 - fixedRequired;
+      if (freeCount < pick) {
+        systemInfo.innerHTML = '<strong>Error:</strong> no hay suficientes números libres para completar apuestas de 6 números.';
+        return;
+      }
+
+      const fullCount = combination(freeCount, pick);
+      const reducedTarget = getReductionCount(selectedTotal, guarantee, fixedRequired);
+      appState.bets = buildUniqueBets(appState.selected, appState.fixed, reducedTarget);
+      appState.lastWinner = [];
+
+      const reducedCount = appState.bets.length;
+      refreshMetrics(fullCount, reducedCount);
+      renderBets();
+
+      const saved = Math.max(0, fullCount - reducedCount);
+      const savedPct = fullCount > 0 ? ((saved / fullCount) * 100).toFixed(1) : '0.0';
+      const qualityBadge = appState.meta.exact
+        ? '<span class="pill exact">Valor exacto conocido</span>'
+        : '<span class="pill estimated">Valor estimado</span>';
+
+      systemInfo.innerHTML = `
+        ${qualityBadge}
+        <div style="margin-top:8px">
+          <strong>Desarrollo completo:</strong> ${fullCount.toLocaleString('es-ES')} apuestas.<br>
+          <strong>Sistema reducido:</strong> ${reducedCount.toLocaleString('es-ES')} apuestas.<br>
+          <strong>Ahorro:</strong> ${saved.toLocaleString('es-ES')} apuestas (${savedPct}%).<br>
+          <strong>Garantía elegida:</strong> reducción al ${guarantee} con ${fixedRequired} fijo(s).<br>
+          <strong>Qué sí hace:</strong> todas las apuestas incluyen los fijos y el cálculo se hace sobre los números libres.<br>
+          <strong>Qué no hace:</strong> no asegura premio en cualquier sorteo fuera del supuesto de cobertura del sistema.
+        </div>
+      `;
+
+      checkMessage.innerHTML = 'Ya puedes introducir una combinación manual y pulsar <strong>COMPROBAR ACERTADOS</strong>.';
+      checkSummary.style.display = 'none';
+    }
+
+    function parseWinnerInputs() {
+      const inputs = [...document.querySelectorAll('.winner-input')];
+      const values = inputs.map(input => Number(input.value)).filter(v => !Number.isNaN(v) && v > 0);
+      if (values.length !== 6) return { ok: false, message: 'Debes introducir exactamente 6 números.' };
+      const unique = [...new Set(values)];
+      if (unique.length !== 6) return { ok: false, message: 'Los 6 números deben ser distintos.' };
+      if (!unique.every(v => v >= 1 && v <= 49)) return { ok: false, message: 'Todos los números deben estar entre 1 y 49.' };
+      unique.sort((a, b) => a - b);
+      return { ok: true, values: unique };
+    }
+
+    function checkHits() {
+      if (!appState.bets.length) {
+        checkMessage.innerHTML = '<strong>Sin apuestas:</strong> primero debes generar el sistema reducido.';
+        checkSummary.style.display = 'none';
+        return;
+      }
+
+      const parsed = parseWinnerInputs();
+      if (!parsed.ok) {
+        checkMessage.innerHTML = `<strong>Combinación no válida:</strong> ${parsed.message}`;
+        checkSummary.style.display = 'none';
+        return;
+      }
+
+      const winner = parsed.values;
+      appState.lastWinner = winner;
+      const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+
+      for (const bet of appState.bets) {
+        const hits = bet.filter(n => winner.includes(n)).length;
+        if (hits >= 1 && hits <= 6) counts[hits]++;
+      }
+
+      renderBets(winner);
+      checkMessage.innerHTML = `
+        <strong>Combinación analizada:</strong> ${winner.map(pad2).join(' · ')}.<br>
+        Se han comprobado <strong>${appState.bets.length}</strong> apuestas generadas, tanto si el sistema tiene fijos como si no.
+      `;
+
+      checkSummary.innerHTML = [1, 2, 3, 4, 5, 6].map(hit => `
+        <div class="check-card">
+          <span>${hit} acierto${hit === 1 ? '' : 's'}</span>
+          <strong>${counts[hit] || 0}</strong>
+        </div>
+      `).join('');
+      checkSummary.style.display = 'grid';
+    }
+
+    function exportText(separator, extension) {
+      if (!appState.bets.length) return;
+      const content = appState.bets.map(bet => bet.join(separator)).join('\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `apuestas_6x49.${extension}`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(link.href);
+    }
+
+    document.getElementById('generateBtn').addEventListener('click', generateBets);
+    document.getElementById('refreshBtn').addEventListener('click', generateBets);
+    document.getElementById('clearBtn').addEventListener('click', clearAll);
+    document.getElementById('exportTxtBtn').addEventListener('click', () => exportText(',', 'txt'));
+    document.getElementById('exportCsvBtn').addEventListener('click', () => exportText(';', 'csv'));
+    document.getElementById('checkHitsBtn').addEventListener('click', checkHits);
+
+    document.querySelectorAll('[data-random]').forEach(button => {
+      button.addEventListener('click', () => randomSelect(Number(button.dataset.random)));
+    });
+
+    fixedRequiredSelect.addEventListener('change', () => {
+      const required = Number(fixedRequiredSelect.value);
+      if (appState.fixed.length > required) {
+        appState.fixed = appState.fixed.slice(0, required);
+        renderGrid();
+      }
+    });
+
+    costInput.addEventListener('input', () => {
+      if (appState.bets.length) {
+        const fixedRequired = Number(fixedRequiredSelect.value);
+        const full = combination(appState.selected.length - fixedRequired, 6 - fixedRequired);
+        refreshMetrics(full, appState.bets.length);
+      }
+    });
+
+    renderGrid();
+    clearAll();
+  </script>
+</body>
+</html>
